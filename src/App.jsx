@@ -16,7 +16,7 @@ function App() {
     try {
     const apiKey = import.meta.env.VITE_API_KEY;
     const cleanCity = city.trim().toLowerCase();
-    const response = await fetch(`http://api.openweathermap.org/geo/1.0/direct?q=${cleanCity}&appid=${apiKey}`);
+    const response = await fetch(`https://api.openweathermap.org/geo/1.0/direct?q=${cleanCity}&appid=${apiKey}`);
     const data = await response.json();
     if (data.length === 0) {
     setError("City not found. Please try again.");
