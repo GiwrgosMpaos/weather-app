@@ -27,6 +27,7 @@ function SearchBar(props) {
     return (<div className="search-card">
 
       <input 
+      className="search-input"
       type="text" 
       placeholder="City Name.." 
       value={input} 
@@ -36,7 +37,7 @@ function SearchBar(props) {
       autoFocus
       />
 
-      <button onClick={handleSubmit} type="submit"><SearchIcon/></button>
+      <button className="search-button" onClick={handleSubmit} type="submit"><SearchIcon/></button>
     </div>);
 }
 

@@ -1,6 +1,6 @@
 :root {
   --font: "Ubuntu", sans-serif;
-  --dar: #080708;
+  --dar: #2b2b2b;
   --li: #E6E8E6;
   --pr: #3772FF;
   --scn: #DF2935;
@@ -13,9 +13,8 @@
 /* GLOBAL STYLING */
 
 html, body {
-  padding: 0px 20px;
   margin: 0%;
-  background-color: var(--dar);
+  background-color: var(--li);
 }
 
 * {
@@ -26,15 +25,18 @@ html, body {
 /* HEADER STYLING */
 
 .header {
-  background-color: #080708;
-  color: var(--li);
+  background-color: var(--li);
+  color: var(--dar);
   text-align: center;
   padding:20px;
   position: sticky;
+  box-shadow: 0 2px 8px  #3569e241;
+  margin: 0%;
 }
 
 h1 {
   margin: 0%;
+  color: var(--dar);
 }
 
 .weather-tag {
@@ -44,13 +46,14 @@ h1 {
 /* SEARCH BAR STYLING */
 
 .search-card {
-   display: flex;
-    align-items: center;
-    max-width: 550px;
-    width: 100%;
-    border-radius: 28px;
-    overflow: hidden;
-    width: 100%;
+  display: flex;
+  align-items: center;
+  max-width: 550px;
+  width: 100%;
+  border-radius: 28px;
+  border: 2px solid var(--pr);
+  overflow: hidden;
+  margin:50px 0px;
 }
 
 input {
@@ -58,9 +61,9 @@ input {
   color: var(--dar);
   flex: 1;
   height: 40px;
-  padding:0px 20px;
+  padding: 0px 20px;
   font-size: 17px;
-  border: none;
+  border: none;      /* container owns the border now */
   outline: none;
 }
 
@@ -92,36 +95,36 @@ button:active {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap:100px;
 }
 
 .card-dash {
   width:100%;
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap:50px;
+  flex-wrap: wrap;
+  align-content: space-evenly;
+  justify-content: center;
+  align-items: stretch;
+  gap: 20px;
+}
+
+.card-dash > div {
+  width: 100%;
 }
 
 .row {
   display: flex;
+  justify-content: center;
   gap:50px;
 }
 
 /* CARD STYLING */
 
-@keyframes rotate {
-    to {
-        transform: rotate(360deg);
-    }
-}
-
 .card {
-    color: var(--li);
+    color: var(--dar);
     border-radius: 28px;
     padding: 0px 20px;
-    width: max-content;
     min-height: 250px;
+    width:600px;
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -131,55 +134,149 @@ button:active {
     position: relative;
     z-index: 0;
     overflow: hidden;
-}
-
-.card::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    inset: -100px;
-    border-radius: 0;
-    background: conic-gradient(
-        #3772FF,
-        #FDCA40,
-        #3772FF
-    );
-    animation: rotate 3s linear infinite;
-}
-
-.card::after {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    inset: 3px;
-    background: var(--dar);
-    border-radius: 26px;
+    background-color: transparent;
+    box-shadow: 0 10px 30px #3569e241;
+    margin-bottom:50px;
 }
 
 .card-text-info {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: space-evenly;
     height: 100%;
+    justify-content: space-evenly;
+    padding-right:20px;
+    padding-top:20px;
+    padding-bottom:20px;
 }
 
 .card-number {
+    color: #2b2b2b;      /* SOLID blue fill */
+    text-shadow: none;     /* remove the outline trick entirely */
     font-size: 13em;
-    margin: 0%;
-    color: var(--dar);
-    text-shadow: -1px -1px 0 var(--trd), 1px -1px 0 var(--trd), -1px 1px 0 var(--trd), 1px 1px 0 var(--trd);
-}
-
-.info {
-    font-size: 2em;
-    margin: 0px;
+    line-height: 1;
+    margin: 0;
 }
 
 .info-condition {
-  color:var(--trd);
+  color:var(--pr);
+  font-size: 3em;
+  margin: 0px;
+  
 }
 
-.info-city {
-  color:var(--pr);
+.info-icon {
+  height:150px;
+  margin: 0px;
+  padding: 0px;
 }
+
+.error {
+  color: var(--scn);
+  font-size: 1.5em;
+  font-weight: 500;
+  text-align: center;
+  margin-top: 20px;
+}
+
+/*MEDIA QUERIES*/
+@media (max-width: 1289px) {
+  .card {
+    width: 500px;
+    gap: 20px;
+  }
+
+  .card-number {
+    font-size: 11em;
+  }
+
+  .card-text-info {
+    font-size: 0.9em;
+  }
+}
+
+
+@media (max-width: 1080px) {
+  .card {
+    width: 400px;
+  }
+
+  .info-icon {
+    height:110px;
+  }
+
+  .card-text-info {
+    font-size: 0.7em;
+  }
+}
+
+
+@media (max-width: 768px) {
+
+  .row {
+    flex-direction: column;   /* stack — the key change */
+    gap: 20px;                 /* reduce the gap between cards */
+    margin-bottom: 20px;       /* add some space at the bottom */
+  }
+
+  .card {
+    width: 100%;
+    gap: 20px;
+    min-height: 160px; 
+    margin-bottom: 20px;  /* reduce the gap between cards */
+  }
+
+  .card-dash {
+    padding: 0px 20px;
+  }
+  .card-number {
+    font-size: 8em;           /* shrink the giant numbers */
+  }
+
+  .card-text-info {
+    padding: 30px;             /* reduce padding */
+  }
+}
+
+@media (max-width: 550px) {
+  .card {
+    flex-direction: column;   /* stack the content vertically */
+    align-items: center;       /* center the content */
+    padding: 30px;               /* reduce padding */
+    justify-content: center;    /* center the content */
+    gap:20px;
+  }
+
+  .card-text-info {
+    margin-top: 0px;          /* add some space between the icon and text */
+    padding: 0px;             /* reduce padding */
+    padding-bottom: 20px;      /* add some space at the bottom */
+  }
+
+  .info-icon {
+    display:none;
+  }
+
+  .search-card {
+    max-width: 400px;
+    margin: 20px 0px;
+  }
+}
+
+@media (max-width: 420px) {
+  .search-card {
+    max-width: 300px;
+    margin: 20px 0px;
+  }
+
+  .search-input {
+    width:250px;
+  }
+
+  .search-button {
+    padding: 0px 10px;
+  }
+}
+
+
+
